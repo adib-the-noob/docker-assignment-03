@@ -167,23 +167,23 @@ The `docker-compose.yml` file orchestrates both services with proper dependencie
 ### Pushing Images
 ```bash
 # Tag images for your registry
-docker tag py_app your-registry-url/py_app:latest
-docker tag java_app your-registry-url/java_app:latest
+docker tag py_app adibthenoob/py_app:latest
+docker tag java_app adibthenoob/java_app:latest
 
 # Push to registry
-docker push your-registry-url/py_app:latest
-docker push your-registry-url/java_app:latest
+docker push adibthenoob/py_app:latest
+docker push adibthenoob/java_app:latest
 ```
 
 ### Pulling Images
 ```bash
 # Pull from registry
-docker pull your-registry-url/py_app:latest
-docker pull your-registry-url/java_app:latest
+docker pull adibthenoob/py_app:latest
+docker pull adibthenoob/java_app:latest
 
 # Run pulled images
-docker run -p 8000:8080 -e APP_SECRET=my_super_secret_key_2024 your-registry-url/py_app:latest
-docker run -p 8080:8080 -e SPRING_PROFILES_ACTIVE=production your-registry-url/java_app:latest
+docker run -p 8000:8080 -e APP_SECRET=my_super_secret_key_2024 adibthenoob/py_app:latest
+docker run -p 8080:8080 -e SPRING_PROFILES_ACTIVE=production adibthenoob/java_app:latest
 ```
 
 ## Development
@@ -213,19 +213,6 @@ docker build -t java_app ./spring-api
 
 # Restart
 docker compose up -d
-```
-
-### Checking Logs
-```bash
-# View logs for all services
-docker compose logs
-
-# View logs for specific service
-docker compose logs py_app
-docker compose logs java_app
-
-# Follow logs in real-time
-docker compose logs -f
 ```
 
 ### Health Checks
